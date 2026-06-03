@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark theme as default (matching current design) */
+  --background: #0f172a;
+  --background-strong: #1e293b;
+  --panel: rgba(30, 41, 59, 0.8);
+  --panel-strong: #334155;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.2);
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.2);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+[data-theme="light"] {
+  /* Light theme */
+  --background: #f3efe5;
+  --background-strong: #fffaf0;
+  --panel: rgba(255, 250, 240, 0.8);
+  --panel-strong: #fffdf7;
+  --foreground: #1f1d17;
+  --muted: #6d6658;
+  --border: rgba(77, 67, 48, 0.14);
+  --accent: #b85c38;
+  --accent-soft: rgba(184, 92, 56, 0.14);
+  --success: #2f7d4d;
+  --warning: #a55d00;
+  --danger: #a33b2b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+[data-theme="light"] html {
+  background:
+    radial-gradient(circle at top left, rgba(184, 92, 56, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(55, 109, 92, 0.12), transparent 22%),
+    linear-gradient(180deg, #fcf8ef 0%, #f3efe5 100%);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(184, 92, 56, 0.2);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 12px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .panel {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 12px 30px rgba(63, 49, 28, 0.06);
+}
+
+.panel-strong {
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .panel-strong {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 18px 40px rgba(63, 49, 28, 0.08);
+}
+
+.eyebrow {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="light"] .grid-fade {
+  background-image:
+    linear-gradient(rgba(77, 67, 48, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 67, 48, 0.05) 1px, transparent 1px);
+}
+
+.status-running {
+  color: var(--warning);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+[data-theme="light"] .status-running {
+  background: rgba(165, 93, 0, 0.12);
+}
+
+.status-done {
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+[data-theme="light"] .status-done {
+  background: rgba(47, 125, 77, 0.12);
+}
+
+.status-updated,
+.status-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.status-paused,
+.status-waiting {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+[data-theme="light"] .status-paused,
+[data-theme="light"] .status-waiting {
+  color: #7c6a1f;
+  background: rgba(124, 106, 31, 0.12);
+}
+
+.status-failed {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="light"] .status-failed {
+  background: rgba(163, 59, 43, 0.12);
+}
+
+.status-draft {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+[data-theme="light"] .status-draft {
+  color: #4d5f7c;
+  background: rgba(77, 95, 124, 0.12);
+}
+
+.crew-shell {
+  background:
+    radial-gradient(circle at top, rgba(34,211,238,0.14), transparent 24%),
+    radial-gradient(circle at 85% 8%, rgba(59,130,246,0.1), transparent 18%),
+    linear-gradient(180deg, #020617 0%, #0b1220 36%, #111827 100%);
+}
+
+[data-theme="light"] .crew-shell {
+  background:
+    radial-gradient(circle at top left, rgba(184, 92, 56, 0.16), transparent 26%),
+    radial-gradient(circle at top right, rgba(55, 109, 92, 0.12), transparent 22%),
+    linear-gradient(180deg, #fcf8ef 0%, #f3efe5 100%);
+}

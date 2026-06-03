@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: crewmate-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crewmate
+      POSTGRES_USER: crewmate
+      POSTGRES_PASSWORD: crewmate
+    ports:
+      - "5432:5432"
+    volumes:
+      - crewmate-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crewmate -d crewmate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  crewmate-postgres-data:
